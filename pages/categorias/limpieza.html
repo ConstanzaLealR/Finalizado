@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limpieza - Tu Tienda</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+
+<div class="top-bar">
+  🚚 Envíos a todo Chile | 💬 Compra directo por WhatsApp
+</div>
+
+<header>
+  <div class="header-content">
+    <a href="../../index.html" class="logo">
+      <img src="../../img/logo.png" alt="Logo">
+    </a>
+    <div class="search-box">
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar productos...">
+        <button class="search-btn">Buscar</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="categories">
+  <button onclick="window.location.href='../../index.html'">INICIO</button>
+  <button onclick="window.location.href='../../index.html#categoriasContainer'">PRODUCTOS</button>
+  <button onclick="window.location.href='../../index.html#catalogoSection'">CATÁLOGO</button>
+  <button onclick="window.location.href='../../index.html#footer'">CONTACTO</button>
+</nav>
+
+<div class="products-section">
+  <div class="products-header">
+    <h2 class="products-title">🧼 Limpieza</h2>
+    <p class="products-subtitle">Productos profesionales para limpieza profunda</p>
+  </div>
+  <div class="products-grid" id="products"></div>
+</div>
+
+<footer class="footer" id="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Nosotros</h3>
+      <p>Somos una tienda dedicada a productos de limpieza de alta calidad para el hogar y empresas.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Contacto</h3>
+      <p>📞 +56 9 9299 9340</p>
+      <p>📞 +56 9 9254 9403</p>
+      <div class="social-icons">
+        <a href="https://wa.me/56992999340" target="_blank" class="social-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+        </a>
+        <a href="https://www.tiktok.com/@pinturaspisos.brillos" target="_blank" class="social-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+        </a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h3>Información</h3>
+      <ul>
+        <li><a href="../acerca.html" target="_blank">Acerca de nosotros</a></li>
+        <li><a href="../envios.html" target="_blank">Políticas de envío</a></li>
+        <li><a href="#" onclick="openTerms()">Términos y condiciones</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-address">
+    <p>📍 Av. Sur 915, 8030433 El Bosque, Región Metropolitana, Chile</p>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Tu Tienda - Todos los derechos reservados
+  </div>
+</footer>
+
+<button id="scrollTopBtn" class="scroll-top-btn" title="Volver arriba">↑</button>
+
+<!-- 🖼️ MODAL DE PRODUCTOS -->
+<div id="imageModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <img id="modalImg" src="" alt="Producto">
+    <div class="modal-right-content">
+      <h3 id="modalTitle"></h3>
+      <div id="modalPrice"></div>
+      <div id="modalDescription"></div>  <!-- ← La descripción aparece aquí -->
+      <a id="modalBtn" href="#" target="_blank" class="modal-whatsapp-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+          <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.2-17.1-41.3-4.5-11-9.1-9.5-12.5-9.7-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="termsModal" class="modal">
+  <div class="modal-box modal-large">
+    <span class="close-terms">&times;</span>
+    <div id="termsContent">
+      <div class="terms-card">
+        <h1>📋 Términos y Condiciones</h1>
+        <p>Al utilizar este sitio web, aceptas los siguientes términos y condiciones:</p>
+        <h2>📌 Uso del sitio</h2>
+        <p>El usuario se compromete a utilizar este sitio de forma responsable y sin infringir la ley.</p>
+        <div class="highlight-box">
+          <strong>✨ Nuestro compromiso:</strong> Productos de limpieza de alta calidad que <strong>no se salen con el agua</strong>, pensados para durar.
+        </div>
+        <h2>📦 Productos</h2>
+        <p>Todos los productos están sujetos a disponibilidad. Nos reservamos el derecho de modificar precios sin previo aviso, aunque los precios vigentes al momento de la compra serán respetados.</p>
+        <h2>💳 Pagos</h2>
+        <p>Los pagos se realizan a través de los métodos acordados con el cliente, principalmente mediante transferencia bancaria, depósito o contacto directo por WhatsApp.</p>
+        <h2>⚠️ Responsabilidad</h2>
+        <p>No nos hacemos responsables por el mal uso de los productos adquiridos. Recomendamos leer las instrucciones de uso antes de aplicar cualquier producto.</p>
+        <h2>🔒 Privacidad</h2>
+        <p>La información proporcionada por el cliente será utilizada únicamente para gestionar pedidos y no será compartida con terceros, de acuerdo a la Ley N° 19.628.</p>
+        <div class="terms-date">
+          <strong>Última actualización:</strong> Abril 2026
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../js/app.js"></script>
+<script src="../../js/categories.js"></script>
+</body>
+</html>
